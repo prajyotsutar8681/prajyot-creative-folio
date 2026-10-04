@@ -42,7 +42,7 @@ function ExternalButton({ href, children, download }: { href: string; children: 
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch { window.open(href, "_blank", "noopener,noreferrer"); }
   };
-  return <Button asChild variant="portfolioOutline" size="lg"><a href={href} target="_blank" rel="noopener noreferrer" download={download ? "Resume_Prajyot_Sutar.pdf" : undefined} onClick={download ? onDownload : undefined}>{children}<ArrowUpRight /></a></Button>;
+  return <Button asChild variant="portfolioOutline" size="lg"><a href={href} target="_blank" rel="noopener noreferrer" title={download ? undefined : "Opens in a new tab"} download={download ? "Resume_Prajyot_Sutar.pdf" : undefined} onClick={download ? onDownload : undefined}>{children}<ArrowUpRight /></a></Button>;
 }
 
 export function Portfolio() {
@@ -137,7 +137,7 @@ export function Portfolio() {
 
         <section id="contact" className="contact-section accent-section"><div data-reveal><p className="eyebrow">Available for SDE opportunities</p><h2>HAVE AN IDEA?<br/><span>LET'S BUILD IT.</span></h2><p>Whether you're looking for a software developer, AI builder, or someone who enjoys turning difficult problems into working products — let's talk.</p><div className="contact-actions"><Button asChild variant="portfolio" size="lg"><a href={links.email}><Mail /> Email me</a></Button><ExternalButton href={links.linkedin}><Linkedin /> LinkedIn</ExternalButton><ExternalButton href={links.github}><Github /> GitHub</ExternalButton></div><div className="direct-contact"><a href={links.email}>prajyotsutar8681@gmail.com</a><a href={links.phone}><Phone /> +91 8275502257</a></div></div></section>
       </main>
-      <footer className="site-footer dark-section"><div className="footer-top"><p>AI & FULL-STACK DEVELOPER</p><a href="#top">Back to top <ArrowUpRight /></a></div><h2>PRAJYOT<br/><span>SUTAR</span></h2><div className="footer-bottom"><span>© 2026 Prajyot Sutar</span><nav>{navItems.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={links.email}>Email</a></div></div></footer>
+      <footer className="site-footer dark-section"><div className="footer-top"><p>AI & FULL-STACK DEVELOPER</p><a href="#top">Back to top <ArrowUpRight /></a></div><h2>PRAJYOT<br/><span>SUTAR</span></h2><div className="footer-bottom"><span>© 2026 Prajyot Sutar</span><nav>{navItems.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><a href={links.github} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a><a href={links.email}>Email</a></div></div></footer>
     </div>
   );
 }
