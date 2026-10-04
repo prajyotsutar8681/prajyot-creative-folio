@@ -31,6 +31,7 @@ export const projects = [
     role: "Model development, API engineering & explainability workflow",
     stack: ["Python", "FastAPI", "CNN", "Computer Vision", "Grad-CAM", "Scikit-learn"],
     features: ["Four-class inference", "Grad-CAM views", "Prediction history", "Swagger / OpenAPI"],
+    live: undefined,
     github: links.github,
   },
   {
@@ -43,6 +44,7 @@ export const projects = [
     role: "Data analysis, ETL & dashboard development",
     stack: ["Python", "SQL", "Power BI", "Data Analysis", "ETL", "Statistics"],
     features: ["Demographic analysis", "Growth metrics", "Trend analysis", "Interactive dashboards"],
+    live: undefined,
     github: links.github,
   },
 ] as const;
