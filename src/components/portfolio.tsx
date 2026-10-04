@@ -32,7 +32,17 @@ function SectionLabel({ number, children }: { number: string; children: React.Re
 }
 
 function ExternalButton({ href, children, download }: { href: string; children: React.ReactNode; download?: boolean }) {
-  return <Button asChild variant="portfolioOutline" size="lg"><a href={href} target="_blank" rel="noopener noreferrer" download={download ? "Resume_Prajyot_Sutar.pdf" : undefined}>{children}<ArrowUpRight /></a></Button>;
+  const onDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    try {
+      const blob = await (await fetch(href)).blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "Resume_Prajyot_Sutar.pdf"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch { window.open(href, "_blank", "noopener,noreferrer"); }
+  };
+  return <Button asChild variant="portfolioOutline" size="lg"><a href={href} target="_blank" rel="noopener noreferrer" download={download ? "Resume_Prajyot_Sutar.pdf" : undefined} onClick={download ? onDownload : undefined}>{children}<ArrowUpRight /></a></Button>;
 }
 
 export function Portfolio() {
