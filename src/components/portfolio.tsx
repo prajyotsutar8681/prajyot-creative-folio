@@ -32,7 +32,17 @@ function SectionLabel({ number, children }: { number: string; children: React.Re
 }
 
 function ExternalButton({ href, children, download }: { href: string; children: React.ReactNode; download?: boolean }) {
-  return <Button asChild variant="portfolioOutline" size="lg"><a href={href} target="_blank" rel="noreferrer" download={download}>{children}<ArrowUpRight /></a></Button>;
+  const onDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    try {
+      const blob = await (await fetch(href)).blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "Resume_Prajyot_Sutar.pdf"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch { window.open(href, "_blank", "noopener,noreferrer"); }
+  };
+  return <Button asChild variant="portfolioOutline" size="lg"><a href={href} target="_blank" rel="noopener noreferrer" download={download ? "Resume_Prajyot_Sutar.pdf" : undefined} onClick={download ? onDownload : undefined}>{children}<ArrowUpRight /></a></Button>;
 }
 
 export function Portfolio() {
@@ -57,7 +67,7 @@ export function Portfolio() {
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <a className="wordmark" href="#top" aria-label="Prajyot Sutar — back to top"><span>PS</span><b>PRAJYOT SUTAR</b></a>
         <nav className="desktop-nav" aria-label="Primary navigation">{navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
-        <Button asChild className="header-cta"><a href={links.email}>Let's talk <ArrowUpRight /></a></Button>
+        <Button asChild className="header-cta"><a href="#contact">Let's talk <ArrowUpRight /></a></Button>
         <Button variant="ghost" size="icon" className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
       </header>
       {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navItems.map(([label, href], index) => <a key={href} href={href} onClick={() => setMenuOpen(false)}><span>0{index + 1}</span>{label}</a>)}</nav>}
@@ -69,7 +79,7 @@ export function Portfolio() {
             <p className="eyebrow hero-reveal delay-1"><i /> Open to software development opportunities</p>
             <h1 id="hero-title" className="hero-title"><span className="hero-reveal delay-2">AI & FULL-STACK</span><span className="hero-reveal delay-3 accent-text">DEVELOPER</span></h1>
             <p className="hero-summary hero-reveal delay-4">Building intelligent applications, machine learning systems, and practical software experiences that solve real problems.</p>
-            <div className="hero-actions hero-reveal delay-5"><Button asChild variant="portfolio" size="lg"><a href="#work">View my work <ArrowDown /></a></Button><Button asChild variant="portfolioOutline" size="lg"><a href={links.email}>Let's connect <ArrowUpRight /></a></Button></div>
+            <div className="hero-actions hero-reveal delay-5"><Button asChild variant="portfolio" size="lg"><a href="#work">View my work <ArrowDown /></a></Button><Button asChild variant="portfolioOutline" size="lg"><a href="#contact">Let's connect <ArrowUpRight /></a></Button></div>
           </div>
           <div className="hero-portrait hero-reveal delay-3">
             <span className="portrait-ring" /><div className="portrait-frame"><img src={headshot.url} alt="Prajyot Sutar" fetchPriority="high" /></div><span className="portrait-index">CSE / 2027</span>
@@ -127,7 +137,7 @@ export function Portfolio() {
 
         <section id="contact" className="contact-section accent-section"><div data-reveal><p className="eyebrow">Available for SDE opportunities</p><h2>HAVE AN IDEA?<br/><span>LET'S BUILD IT.</span></h2><p>Whether you're looking for a software developer, AI builder, or someone who enjoys turning difficult problems into working products — let's talk.</p><div className="contact-actions"><Button asChild variant="portfolio" size="lg"><a href={links.email}><Mail /> Email me</a></Button><ExternalButton href={links.linkedin}><Linkedin /> LinkedIn</ExternalButton><ExternalButton href={links.github}><Github /> GitHub</ExternalButton></div><div className="direct-contact"><a href={links.email}>prajyotsutar8681@gmail.com</a><a href={links.phone}><Phone /> +91 8275502257</a></div></div></section>
       </main>
-      <footer className="site-footer dark-section"><div className="footer-top"><p>AI & FULL-STACK DEVELOPER</p><a href="#top">Back to top <ArrowUpRight /></a></div><h2>PRAJYOT<br/><span>SUTAR</span></h2><div className="footer-bottom"><span>© 2026 Prajyot Sutar</span><nav>{navItems.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a><a href={links.email}>Email</a></div></div></footer>
+      <footer className="site-footer dark-section"><div className="footer-top"><p>AI & FULL-STACK DEVELOPER</p><a href="#top">Back to top <ArrowUpRight /></a></div><h2>PRAJYOT<br/><span>SUTAR</span></h2><div className="footer-bottom"><span>© 2026 Prajyot Sutar</span><nav>{navItems.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav><div><a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={links.email}>Email</a></div></div></footer>
     </div>
   );
 }
