@@ -1,7 +1,7 @@
 export const links = {
   github: "https://github.com/prajyotsutar8681",
   linkedin: "https://www.linkedin.com/in/prajyot-sutar-010027334/",
-  email: "mailto:prajyotsutar8681@gmail.com?subject=Let's%20Connect",
+  email: "mailto:prajyotsutar8681@gmail.com",
   phone: "tel:+918275502257",
   interviewVerse: "https://interview-verse-ai-taupe.vercel.app/",
   portfolio: "https://prajyot-portfolio-five.vercel.app/",
