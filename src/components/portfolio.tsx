@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AadhaarVisual, InterviewVisual, MriVisual } from "@/components/project-visuals";
+import { AadhaarVisual, InterviewVisual, MriVisual, ReachFoundryVisual } from "@/components/project-visuals";
 import { experience, links, projects, skills } from "@/data/portfolio";
 
 const navItems = [
@@ -215,20 +215,22 @@ export function Portfolio() {
               AND SHIPPED.
             </h2>
             <p>
-              Three projects that show how I move between product engineering, applied AI, and data.
+              Four projects that show how I move between product engineering, applied AI, and data.
             </p>
           </div>
           <div className="projects-list">
             {projects.map((project, index) => (
               <article
-                className={`project-block ${index === 1 ? "project-reverse" : ""}`}
+                className={`project-block ${index % 2 === 1 ? "project-reverse" : ""}`}
                 key={project.slug}
                 data-reveal
               >
                 <div className="project-visual">
-                  {index === 0 ? (
+                  {project.slug === "interviewverse" ? (
                     <InterviewVisual />
-                  ) : index === 1 ? (
+                  ) : project.slug === "reachfoundry" ? (
+                    <ReachFoundryVisual />
+                  ) : project.slug === "brain-tumor" ? (
                     <MriVisual />
                   ) : (
                     <AadhaarVisual />
@@ -280,7 +282,7 @@ export function Portfolio() {
             <p className="eyebrow">Built with measurable impact</p>
             <div className="impact-grid">
               <span>
-                <b>03</b>
+                <b>04</b>
                 <small>
                   Featured
                   <br />

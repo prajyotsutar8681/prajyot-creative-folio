@@ -1,4 +1,4 @@
-import { BarChart3, BrainCircuit, Code2, FileSearch, MapPinned, Mic2, ScanSearch, Sparkles } from "lucide-react";
+import { BarChart3, BrainCircuit, Code2, FileSearch, MailCheck, MapPinned, Mic2, ScanSearch, Send, Sparkles } from "lucide-react";
 
 export function InterviewVisual() {
   return (
@@ -17,6 +17,46 @@ export function InterviewVisual() {
           <div className="mini-feedback"><BrainCircuit /><span><b>Strong clarity</b>Structure is concise</span></div>
           <div className="mini-feedback"><Code2 /><span><b>Code review</b>2 suggestions ready</span></div>
           <div className="mini-feedback"><FileSearch /><span><b>Resume fit</b>High role alignment</span></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ReachFoundryVisual() {
+  return (
+    <div className="visual-shell visual-reach" aria-label="ReachFoundry AI outreach interface visualization">
+      <div className="visual-top">
+        <span className="visual-brand"><Send /> ReachFoundry</span>
+        <span className="outreach-pill">CLIENT-SIDE ML</span>
+      </div>
+      <div className="reach-grid">
+        <div className="reach-main">
+          <span className="visual-kicker">SEMANTIC FOUNDER MATCH</span>
+          <h3>40+ Startup Founders</h3>
+          <div className="founder-rows">
+            <span>EMBEDDINGS <b>MiniLM-L6-v2</b></span>
+            <span>RESUME PARSER <b>PDF.js</b></span>
+            <span>FALLBACK ENGINE <b>TF-IDF Cosine</b></span>
+          </div>
+          <div className="visual-actions">
+            <span>SANDBOX SAFE-MODE</span>
+            <b>Export JSON / CSV</b>
+          </div>
+        </div>
+        <div className="reach-sidebar">
+          <div className="mini-feedback">
+            <MailCheck />
+            <span><b>Fact-grounded composer</b>Multi-angle outreach drafts</span>
+          </div>
+          <div className="mini-feedback">
+            <FileSearch />
+            <span><b>DNS MX & pattern check</b>Interactive email verification</span>
+          </div>
+          <div className="mini-feedback">
+            <BrainCircuit />
+            <span><b>localStorage CRM</b>Multi-stage pipeline tracker</span>
+          </div>
         </div>
       </div>
     </div>

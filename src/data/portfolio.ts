@@ -5,6 +5,7 @@ export const links = {
   emailCompose: "https://mail.google.com/mail/?view=cm&fs=1&to=prajyotsutar8681@gmail.com&su=Let%27s%20Connect",
   phone: "tel:+918275502257",
   interviewVerse: "https://interview-verse-ai-taupe.vercel.app/",
+  reachFoundry: "https://founder-scout-india.vercel.app/",
   portfolio: "https://prajyot-portfolio-five.vercel.app/",
 } as const;
 
@@ -24,6 +25,24 @@ export const projects = [
   },
   {
     number: "02",
+    slug: "reachfoundry",
+    title: "ReachFoundry",
+    category: "AI OUTREACH / CLIENT-SIDE ML",
+    description:
+      "A zero-API-key, client-side AI outreach platform that parses candidate resumes and semantically ranks 40+ Indian startup founders with a fact-grounded cold email composer and CRM tracker.",
+    role: "Client-side ML ranking, email composer, verification & CRM workflow",
+    stack: ["React", "TypeScript", "Vite", "TanStack Router", "Transformers.js", "PDF.js"],
+    features: [
+      "In-browser MiniLM-L6-v2 & TF-IDF ranking",
+      "Fact-grounded cold email composer",
+      "Email pattern & DNS MX verification insights",
+      "localStorage CRM pipeline & JSON/CSV export",
+    ],
+    live: links.reachFoundry,
+    github: links.github,
+  },
+  {
+    number: "03",
     slug: "brain-tumor",
     title: "Brain Tumor MRI Analysis",
     category: "AI / COMPUTER VISION / MACHINE LEARNING",
@@ -36,7 +55,7 @@ export const projects = [
     github: links.github,
   },
   {
-    number: "03",
+    number: "04",
     slug: "aadhaar",
     title: "Aadhaar Adoption & Usage Monitor",
     category: "UIDAI HACKATHON / DATA ANALYTICS",
