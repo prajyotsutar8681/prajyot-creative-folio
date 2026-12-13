@@ -406,7 +406,7 @@ export function Portfolio() {
               <p className="eyebrow">Education</p>
               <h3>B.Tech in Computer Science Engineering</h3>
               <p>Government College of Engineering, Kolhapur · June 2027</p>
-              <b>CGPA 7.3</b>
+              <b>CGPA 7.5</b>
             </div>
             <div>
               <p className="eyebrow">Certifications</p>
